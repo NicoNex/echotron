@@ -425,3 +425,14 @@ func TestUpdateChatIDAnonymousVoter(t *testing.T) {
 		t.Fatalf("expected 7, got %d", id)
 	}
 }
+
+func TestChatPermissionsZeroPointer(t *testing.T) {
+	b, err := json.Marshal(ChatPermissions{CanSendMessages: true, CanReactToMessages: Ptr(false)})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if exp := `{"can_send_messages":true,"can_react_to_messages":false}`; string(b) != exp {
+		t.Fatalf("expected %s, got %s", exp, b)
+	}
+}

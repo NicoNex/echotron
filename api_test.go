@@ -1468,7 +1468,7 @@ func TestPromoteChatMember(t *testing.T) {
 			CanEditMessages:     true,
 			CanDeleteMessages:   true,
 			CanManageVideoChats: true,
-			CanRestrictMembers:  true,
+			CanRestrictMembers:  Ptr(true),
 			CanPromoteMembers:   true,
 			CanChangeInfo:       true,
 			CanInviteUsers:      true,
@@ -2741,7 +2741,7 @@ func TestSendPollWithMedia(t *testing.T) {
 			{Text: "Link", Media: InputMediaLink{Type: MediaTypeLink, URL: "https://github.com/NicoNex/echotron"}},
 		},
 		&PollOptions{
-			IsAnonymous: false,
+			IsAnonymous: Ptr(false),
 			Media:       InputMediaPhoto{Type: MediaTypePhoto, Media: NewInputFileURL(photoURL)},
 		},
 	)

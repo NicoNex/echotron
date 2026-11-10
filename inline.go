@@ -576,7 +576,7 @@ type PreparedInlineMessage struct {
 type InlineQueryOptions struct {
 	Button     InlineQueryResultsButton `query:"button"`
 	NextOffset string                   `query:"next_offset"`
-	CacheTime  int                      `query:"cache_time"`
+	CacheTime  *int                     `query:"cache_time"`
 	IsPersonal bool                     `query:"is_personal"`
 }
 

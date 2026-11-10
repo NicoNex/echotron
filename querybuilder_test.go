@@ -97,3 +97,19 @@ func TestScanPromoteOptions(t *testing.T) {
 		t.Fatalf("unexpected values: %v", vals)
 	}
 }
+
+func TestScanZeroPointer(t *testing.T) {
+	vals := urlValues(PollOptions{IsAnonymous: Ptr(false)})
+	if vals.Get("is_anonymous") != "false" {
+		t.Fatalf("expected zero pointers to be sent, got %+v", vals)
+	}
+
+	vals = urlValues(InlineQueryOptions{CacheTime: Ptr(0)})
+	if vals.Get("cache_time") != "0" {
+		t.Fatalf("expected cache_time=0, got %+v", vals)
+	}
+
+	if vals = urlValues(PollOptions{}); vals.Has("is_anonymous") {
+		t.Fatalf("expected nil pointers to be omitted, got %+v", vals)
+	}
+}

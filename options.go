@@ -143,13 +143,13 @@ type KeyboardButtonPollType struct {
 // KeyboardButtonRequestUsers defines the criteria used to request suitable users.
 // The identifiers of the selected users will be shared with the bot when the corresponding button is pressed.
 type KeyboardButtonRequestUsers struct {
-	RequestID       int  `json:"request_id"`
-	MaxQuantity     int  `json:"max_quantity,omitempty"`
-	UserIsBot       bool `json:"user_is_bot,omitempty"`
-	UserIsPremium   bool `json:"user_is_premium,omitempty"`
-	RequestName     bool `json:"request_name,omitempty"`
-	RequestUsername bool `json:"request_username,omitempty"`
-	RequestPhoto    bool `json:"request_photo,omitempty"`
+	RequestID       int   `json:"request_id"`
+	MaxQuantity     int   `json:"max_quantity,omitempty"`
+	UserIsBot       *bool `json:"user_is_bot,omitempty"`
+	UserIsPremium   *bool `json:"user_is_premium,omitempty"`
+	RequestName     bool  `json:"request_name,omitempty"`
+	RequestUsername bool  `json:"request_username,omitempty"`
+	RequestPhoto    bool  `json:"request_photo,omitempty"`
 }
 
 // KeyboardButtonRequestManagedBot defines the criteria used to request a managed bot.
@@ -166,9 +166,9 @@ type KeyboardButtonRequestChat struct {
 	UserAdministratorRights *ChatAdministratorRights `json:"user_administrator_rights,omitempty"`
 	BotAdministratorRights  *ChatAdministratorRights `json:"bot_administrator_rights,omitempty"`
 	RequestID               int                      `json:"request_id"`
-	ChatIsChannel           bool                     `json:"chat_is_channel,omitempty"`
-	ChatIsForum             bool                     `json:"chat_is_forum,omitempty"`
-	ChatHasUsername         bool                     `json:"chat_has_username,omitempty"`
+	ChatIsChannel           bool                     `json:"chat_is_channel"`
+	ChatIsForum             *bool                    `json:"chat_is_forum,omitempty"`
+	ChatHasUsername         *bool                    `json:"chat_has_username,omitempty"`
 	ChatIsCreated           bool                     `json:"chat_is_created,omitempty"`
 	BotIsMember             bool                     `json:"bot_is_member,omitempty"`
 	RequestName             bool                     `json:"request_name,omitempty"`
@@ -684,12 +684,12 @@ type PollOptions struct {
 	DisableNotification    bool            `query:"disable_notification"`
 	ProtectContent         bool            `query:"protect_content"`
 	AllowsMultipleAnswers  bool            `query:"allows_multiple_answers"`
-	AllowsRevoting         bool            `query:"allows_revoting"`
+	AllowsRevoting         *bool           `query:"allows_revoting"`
 	ShuffleOptions         bool            `query:"shuffle_options"`
 	AllowAddingOptions     bool            `query:"allow_adding_options"`
 	HideResultsUntilCloses bool            `query:"hide_results_until_closes"`
 	MembersOnly            bool            `query:"members_only"`
-	IsAnonymous            bool            `query:"is_anonymous"`
+	IsAnonymous            *bool           `query:"is_anonymous"`
 	AllowPaidBroadcast     bool            `query:"allow_paid_broadcast"`
 }
 
@@ -718,24 +718,24 @@ type RestrictOptions struct {
 
 // PromoteOptions contains the optional parameters used by the PromoteChatMember method.
 type PromoteOptions struct {
-	IsAnonymous             bool `query:"is_anonymous"`
-	CanManageChat           bool `query:"can_manage_chat"`
-	CanPostMessages         bool `query:"can_post_messages"`
-	CanEditMessages         bool `query:"can_edit_messages"`
-	CanDeleteMessages       bool `query:"can_delete_messages"`
-	CanManageVideoChats     bool `query:"can_manage_video_chats"`
-	CanRestrictMembers      bool `query:"can_restrict_members"`
-	CanPromoteMembers       bool `query:"can_promote_members"`
-	CanChangeInfo           bool `query:"can_change_info"`
-	CanInviteUsers          bool `query:"can_invite_users"`
-	CanPinMessages          bool `query:"can_pin_messages"`
-	CanPostStories          bool `query:"can_post_stories"`
-	CanEditStories          bool `query:"can_edit_stories"`
-	CanDeleteStories        bool `query:"can_delete_stories"`
-	CanManageTopics         bool `query:"can_manage_topics"`
-	CanManageDirectMessages bool `query:"can_manage_direct_messages"`
-	CanManageTags           bool `query:"can_manage_tags"`
-	CanSendWelcomeMessages  bool `query:"can_send_welcome_messages"`
+	IsAnonymous             bool  `query:"is_anonymous"`
+	CanManageChat           bool  `query:"can_manage_chat"`
+	CanPostMessages         bool  `query:"can_post_messages"`
+	CanEditMessages         bool  `query:"can_edit_messages"`
+	CanDeleteMessages       bool  `query:"can_delete_messages"`
+	CanManageVideoChats     bool  `query:"can_manage_video_chats"`
+	CanRestrictMembers      *bool `query:"can_restrict_members"`
+	CanPromoteMembers       bool  `query:"can_promote_members"`
+	CanChangeInfo           bool  `query:"can_change_info"`
+	CanInviteUsers          bool  `query:"can_invite_users"`
+	CanPinMessages          bool  `query:"can_pin_messages"`
+	CanPostStories          bool  `query:"can_post_stories"`
+	CanEditStories          bool  `query:"can_edit_stories"`
+	CanDeleteStories        bool  `query:"can_delete_stories"`
+	CanManageTopics         bool  `query:"can_manage_topics"`
+	CanManageDirectMessages bool  `query:"can_manage_direct_messages"`
+	CanManageTags           bool  `query:"can_manage_tags"`
+	CanSendWelcomeMessages  bool  `query:"can_send_welcome_messages"`
 }
 
 // UserProfileOptions contains the optional parameters used by the GetUserProfilePhotos method.
@@ -781,6 +781,12 @@ type MessageIDOptions struct {
 	inlineMessageID string `query:"inline_message_id"`
 	chatID          int64  `query:"chat_id"`
 	messageID       int    `query:"message_id"`
+}
+
+// Ptr returns a pointer to v, e.g. PollOptions{IsAnonymous: Ptr(false)}.
+// Optional fields are pointers only when their zero value differs from the Telegram default.
+func Ptr[T any](v T) *T {
+	return &v
 }
 
 // NewMessageID is a wrapper for MessageIDOptions which only fills the chatID and messageID fields.
